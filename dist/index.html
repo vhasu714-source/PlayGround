@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>여해: 힐링 여행</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#bfe7ef;font-family:"Noto Serif KR",serif;color:#25435a;touch-action:none}canvas{display:block;width:100%;height:100%}
+#ui{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:15px;letter-spacing:.22em;color:#fff;text-shadow:0 2px 12px #6d9da2}.quest{width:210px;padding:13px 16px;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);font-size:12px;box-shadow:0 10px 30px rgba(67,122,126,.12)}.quest b{display:block;font-size:13px;margin-bottom:6px}.dots{display:flex;gap:6px}.dot{width:9px;height:9px;border-radius:50%;border:1px solid #80aaa2;background:rgba(255,255,255,.5)}.dot.on{background:#edb76c;border-color:#edb76c}
+#msg{position:absolute;left:50%;bottom:12%;transform:translateX(-50%) translateY(12px);width:min(390px,82vw);text-align:center;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.82);opacity:0;transition:.45s;font-size:13px;color:#56727a}.show{opacity:1!important;transform:translateX(-50%) translateY(0)!important}
+.controls{position:absolute;left:24px;bottom:max(24px,env(safe-area-inset-bottom));display:none;gap:8px}.pad{pointer-events:auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.48);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:20px;color:#56727a;user-select:none}.pad.action{margin-left:10px;background:rgba(255,224,169,.75)}
+#end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(242,236,218,.3);backdrop-filter:blur(0);opacity:0;pointer-events:none;transition:.8s}.endcard{width:min(440px,82vw);text-align:center;padding:38px 28px;border-radius:28px;background:rgba(255,253,245,.88);box-shadow:0 24px 80px rgba(74,113,107,.2);transform:translateY(18px);transition:.8s}.endcard h1{font-size:29px;margin:4px 0 12px;font-weight:400}.endcard p{font-size:13px;line-height:1.9;color:#6a7e7b}.endcard button{pointer-events:auto;margin-top:12px;border:0;border-radius:999px;padding:12px 24px;background:#719a8e;color:white;font:13px "Noto Serif KR",serif}.end#end{opacity:1;pointer-events:auto}.end .endcard{transform:none}
+@media(pointer:coarse),(max-width:700px){.controls{display:flex}.quest{width:168px}.brand{display:none}}
+</style>
+</head>
+<body><canvas id="game"></canvas>
+<div id="ui"><div class="top"><div class="brand">여해 <span style="font-size:9px">여행의 안식</span></div><div class="quest"><b>바람에게 전할 소원</b><div class="dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div></div><div id="msg"></div><div class="controls"><div><div style="display:flex"><button class="pad" data-key="ArrowLeft">←</button><button class="pad" data-key="ArrowRight">→</button></div></div><button class="pad action" id="sing">✦</button></div><div id="end"><div class="endcard"><small style="letter-spacing:.25em;color:#a8b2a4">A QUIET JOURNEY</small><h1>바다를 품은 하루</h1><p>모든 소원은 바람이 되어 떠났습니다.<br>부디 오늘의 고요함이 오래 머물기를.</p><button id="again">다시 여행하기</button></div></div></div>
+<script type="module" src="./main.js"></script>
+</body></html>
